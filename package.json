@@ -1,0 +1,13 @@
+{
+  "name": "care-ledger-offline",
+  "version": "3.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {"node": ">=22.12.0"},
+  "scripts": {
+    "test": "node --test *.test.cjs",
+    "build": "node build.cjs",
+    "study": "node study.cjs"
+  },
+  "devDependencies": {"jsdom": "27.4.0"}
+}

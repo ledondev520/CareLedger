@@ -1,0 +1,120 @@
+<!doctype html>
+<!--
+@@license@@
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Care Ledger · Rescue fund simulator</title>
+  <style>@@style.css@@</style>
+</head>
+<body>
+  <a href="#plan" class="skip">Skip to gift simulator</a>
+  <header class="flow">
+    <strong class="brand"><svg width="33" height="33" viewBox="0 0 40 40" aria-hidden="true">
+      <rect width="40" height="40" rx="13" fill="#254ec4"/>
+      <g fill="#fff4ce" transform="rotate(-15 20 20)"><ellipse cx="9" cy="17" rx="3" ry="4"/><ellipse cx="16" cy="11" rx="3" ry="4.5"/>
+      <ellipse cx="24" cy="11" rx="3" ry="4.5"/><ellipse cx="31" cy="17" rx="3" ry="4"/>
+      <path d="M11 27 Q20 8 29 27 C32 36 23 31 20 31 S8 36 11 27"/></g>
+    </svg>Care Ledger</strong>
+    <nav class="flow" aria-label="Sections"><a href="#bills">Bills</a><a href="#history">Audit</a><button id="reset" class="link">Reset</button></nav>
+  </header>
+  <div id="resetBox" class="panel" hidden>
+    <p>Clear all simulated attempts and return to the original settings?</p>
+    <div class="actions"><button id="keep">Keep session</button><button class="light" id="clear">Clear demo</button></div>
+  </div>
+  <main>
+    <noscript>Enable local JavaScript to try this simulator.</noscript>
+    <section class="hero" aria-labelledby="title">
+      <div class="heroText">
+        <span class="flag">Simulation only · No real money</span>
+        <h1 id="title">Six bills. One rescue fund.</h1>
+        <div class="stats"><div class="flow"><div><strong id="total"></strong> <span id="goal"></span></div><span id="count"></span></div>
+        <progress id="progress" aria-label="Simulated campaign funding" value="0" max="50000"></progress>
+        <p id="remaining"></p></div>
+      </div>
+      <svg class="pets" viewBox="0 0 332 204" aria-hidden="true" fill="none" stroke="#132957" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="158" cy="106" r="99" fill="#9abbff" stroke="none"/>
+        <path d="M173 46c-22-11-14-29 0-18 14-14 24 4 0 18Z" fill="#ff9676" transform="rotate(12 173 34)"/>
+        <path d="M35 44v24m-12-12h24m235-23v16m-8-8h16" stroke="#ffdf78" stroke-width="6"/>
+        <path d="M45 202q-5-32 19-62h68q28 27 29 62" fill="#fff8e7"/>
+        <path d="M45 96Q41 54 88 49q57-5 67 60 9 58-51 59-68 2-59-72Z" fill="#fff8e7"/>
+        <path d="M63 59Q43 51 22 95q-13 32 9 31 24-2 32-67Zm56-6q48-4 56 44 3 27-18 24-16-5-38-68Z" fill="#d48647"/>
+        <ellipse cx="75" cy="97" rx="20" ry="29" fill="#f2b466" stroke="none" transform="rotate(19 75 97)"/>
+        <path d="M75 95v5m46-6v5" stroke-width="8"/>
+        <path d="M92 133q-1 22 11 21t10-21" fill="#ff9676"/>
+        <path d="M81 130q11 14 20-4 10 16 21 1"/>
+        <path d="M90 114q9-7 21 0-9 21-21 0Z" fill="#132957"/>
+        <path d="M60 163q38 22 81-2l-2 14q-38 23-78 1Z" fill="#ff9676"/>
+        <circle cx="102" cy="185" r="9" fill="#ffdf78"/>
+        <path d="M270 199q36-3 32-30t17-13q16 44-23 51" fill="#fbc35b"/>
+        <path d="M183 210q-1-47 38-59h40q31 13 30 60" fill="#ffcf65"/>
+        <path d="M181 119l-4-51 39 22q16-5 36-1l34-29-1 57q27 53-44 56-88 3-60-54Z" fill="#ffcf65"/>
+        <path d="M214 92l5 14m12-17 2 13m13-13-1 13" stroke="#d48647" stroke-width="6"/>
+        <path d="M201 123q6-10 14-2m39-2q7-10 14 0m-49 22q7 8 16-4 8 10 15 1"/>
+        <path d="M228 130l11-1-5 7Z" fill="#132957"/>
+        <path d="M194 135l-27-3m28 12-26 6m107-17 27-6m-27 15 26 3" stroke-width="3"/>
+        <path d="M20 199h287" stroke="#fff8e7" stroke-width="9"/>
+        <path d="M29 202q-3-23 17-23t18 23Zm97 0q-3-23 17-23t18 23Z" fill="#fff8e7"/>
+        <path d="M180 202q0-19 18-19t15 19Zm79 0q0-19 18-19t15 19Z" fill="#ffcf65"/>
+      </svg>
+    </section>
+    <div class="watch flow" aria-live="polite"><a id="urgent" href="#bills"></a><a id="large" href="#bills"></a><a href="#settings" id="tune">Adjust alerts</a></div>
+    <div class="columns">
+      <section class="panel" id="plan" aria-labelledby="heading">
+        <div class="flow"><h2 id="heading" tabindex="-1">Plan a gift</h2><span class="tag">Demo · MYR</span></div>
+        <p class="muted" id="intro">Try a split with fictional funds. Nothing is charged.</p>
+        <fieldset id="choices">
+          <legend class="sr">Gift settings</legend>
+          <div class="inputs"><div><label for="amount">Amount in RM</label><input id="amount" inputmode="decimal" autocomplete="off" value="80.00" aria-describedby="scopeNote error"></div>
+          <div><label for="payer">Simulated payer</label><select id="payer"></select></div></div>
+          <div class="flow"><label for="scope">Destination</label><button class="link" id="fill">Use maximum</button></div>
+          <select id="scope" aria-describedby="scopeNote"></select>
+          <p id="scopeNote" class="muted"></p>
+          <label for="policy">Split strategy</label><select id="policy"></select>
+          <p id="explain" class="muted"></p>
+        </fieldset>
+        <p id="error" role="alert" hidden></p>
+        <div id="proposal">
+          <div id="split"></div><p id="after" aria-live="polite" class="note"></p>
+          <details id="compare"><summary>Compare all four splits</summary><div id="alternatives"></div></details>
+        </div>
+        <button id="review" class="wide" disabled>Enter a valid amount</button>
+        <section id="checkout" hidden aria-labelledby="confirm">
+          <h3 id="confirm" tabindex="-1">Choose a simulated outcome</h3>
+          <p id="pending"></p><div class="actions" id="actions"></div>
+        </section>
+        <p id="feedback" role="status" tabindex="-1"></p>
+        <button id="next" class="wide" hidden>Plan another gift</button>
+      </section>
+      <section id="bills" class="panel" aria-labelledby="billHeading">
+        <div class="flow"><h2 id="billHeading">Rescue bills</h2><a href="#plan">Plan a gift</a></div>
+        <p class="muted">Three fictional rescues. Deadlines stay fixed.</p>
+        <details id="settings"><summary>Alert settings</summary>
+          <div class="inputs"><div><label for="size">Goal at least</label><select id="size"></select></div>
+          <div><label for="days">Due within</label><select id="days"></select></div></div>
+          <p class="muted">Alerts cover all open bills. They never change the split or override your destination.</p>
+        </details>
+        <div id="needs"></div>
+      </section>
+    </div>
+    <section id="history" class="panel" aria-labelledby="auditHeading">
+      <div class="flow"><h2 id="auditHeading">Audit the ledger</h2><span class="tag">Simulation only</span></div>
+      <p class="muted">Only simulated successes count. All funds stay in this tab until reset or reload. No transfers or fees.</p>
+      <div class="accounts"><div><h3>From payers</h3><div id="sources"></div></div>
+        <div><h3>To rescue balances</h3><div id="destinations"></div></div></div>
+      <p id="balance" class="note"></p>
+      <div class="actions"><button id="verify">Check every split</button><button id="export" class="light" aria-expanded="false" aria-controls="data">Show JSON</button>
+        <button id="download" class="light">Download .json</button></div>
+      <p id="checked" role="status"></p>
+      <div id="data" hidden><label for="json">Copy this simulation record before leaving. Amounts are in sen.</label><textarea id="json" rows="8" readonly></textarea></div>
+      <h3>Attempt history</h3><div id="receipts"></div>
+    </section>
+    <footer>Care Ledger · A fictional fundraising exercise. No account, payment service, tax receipt or proof of care.</footer>
+  </main>
+  <script>@@ledger.js@@</script>
+  <script>@@app.js@@</script>
+</body>
+</html>

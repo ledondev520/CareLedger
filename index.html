@@ -1,0 +1,888 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 Care Ledger contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Care Ledger · Rescue fund simulator</title>
+  <style>:root {
+  --blue: #254ec4;
+  --ink: #132957;
+  --muted: #50607a;
+  --line: #d9dfeb;
+  --ice: #eff4ff;
+  color: var(--ink);
+  background: #f7f7f2;
+  font: 100%/1.46 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box; min-width: 0; scroll-margin-top: 1rem; }
+[hidden], :empty:is(#feedback,#checked) { display: none !important; }
+body, h1, h2, h3, p, fieldset { margin: 0; padding: 0; border: 0; }
+body { margin: auto; max-width: 76rem; padding: 0 clamp(.9rem, 3vw, 2.5rem); overflow-wrap: anywhere; }
+h1, h2, .brand { line-height: 1.1; letter-spacing: -.04em; }
+h1 { font: bold clamp(2rem, 4.7vw, 3.6rem)/1.05 Georgia, serif; margin: .85rem 0 1.2rem; }
+h2 { font-size: clamp(1.38rem, 2.8vw, 1.72rem); }
+h3 { margin-top: .95rem; font-size: 1.04rem; }
+p { margin-top: .45rem; }
+a, summary, .link { font-size: .93rem; font-weight: 650; color: var(--blue); text-underline-offset: .2em; }
+a, .link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+a:hover, .link:hover, summary:hover { text-decoration: underline; }
+.flow, .actions, .brand, .watch a { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .9rem; }
+.flow { justify-content: space-between; }
+.actions { margin-top: .85rem; gap: .55rem; }
+header { padding: .85rem 0; }
+.brand { font-size: 1.38rem; gap: .5rem; }
+nav.flow { column-gap: clamp(.65rem, 2.7vw, 2rem); }
+.skip:not(:focus), .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:focus-visible { outline: 3px solid #a94313; outline-offset: 3px; }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 31%;
+  gap: 3%;
+  padding: 0 clamp(1.1rem, 4vw, 3rem);
+  border-radius: 1.5rem;
+  background: #1c3881;
+  color: white;
+  overflow: hidden;
+}
+.hero > div { padding: clamp(1.25rem, 3vw, 2rem) 0; }
+.hero p, #goal, #count { font-size: .95rem; color: #e1ebff; }
+#total { font-size: 1.42rem; }
+.pets { align-self: end; width: 100%; }
+progress { appearance: none; border: 0; background: #e7ecf7; width: 100%; height: .45rem; border-radius: 1rem; overflow: hidden; display: block; margin: .55rem 0; }
+progress::-webkit-progress-bar { background: #e7ecf7; }
+progress::-webkit-progress-value { background: var(--blue); }
+progress::-moz-progress-bar { background: var(--blue); }
+#progress { height: .65rem; background: #4d68aa; }
+#progress::-webkit-progress-bar { background: #4d68aa; }
+#progress::-webkit-progress-value { background: #ffda71; }
+#progress::-moz-progress-bar { background: #ffda71; }
+.flag, .tag { font-size: .79rem; font-weight: 700; color: #28499e; border-radius: .5rem; padding: .26rem .56rem; background: var(--ice); display: inline-block; }
+.flag { color: var(--ink); background: #ffdf78; }
+.watch { margin: .55rem .25rem; justify-content: start; gap: 0 1.1rem; }
+.watch a { gap: .4rem; }
+.watch a:not(:last-child) { color: var(--ink); }
+.watch a:not(:last-child)::before { content: ""; width: .65rem; height: .65rem; border-radius: 50%; background: #eeb137; }
+.watch #urgent::before { background: #d45033; }
+.watch a.clear::before { background: #258566; }
+#tune { margin-left: auto; }
+.panel { background: white; border-radius: 1.3rem; border: 1px solid var(--line); padding: clamp(1rem, 2.5vw, 1.8rem); box-shadow: 0 3px 8px #13295705; }
+.columns, .accounts, .inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; align-items: start; }
+.inputs { gap: .85rem; grid-template-columns: 2fr 3fr; }
+#resetBox, #history { margin: 1.3rem 0; }
+.muted, footer { font-size: .9rem; color: var(--muted); }
+footer { margin: 1.2rem 0 2.6rem; }
+button, input, select, textarea { min-height: 2.95rem; font: inherit; color: inherit; background: white; border: 1px solid #8593ac; border-radius: .72rem; padding: .6rem .75rem; }
+select, textarea, input, .wide { width: 100%; }
+#amount { font-weight: 700; }
+button, summary { cursor: pointer; }
+button { background: var(--blue); border-color: var(--blue); color: white; font-weight: 650; }
+button.light { background: white; color: var(--blue); border-color: #a6b7e0; }
+button.link { background: transparent; color: var(--blue); border: none; padding: 0; }
+button:not(:disabled):not(.link):hover { background: #19378e; color: white; }
+nav.flow > * { min-width: 44px; min-height: 44px; justify-content: center; }
+button:disabled { opacity: .6; cursor: default; }
+label { display: block; margin: .95rem 0 .35rem; font-weight: 650; font-size: .92rem; }
+fieldset > .flow { align-items: baseline; }
+fieldset > .flow label { margin-bottom: 0; }
+summary { padding: .75rem 0; }
+details { margin-top: .45rem; }
+details[open] { padding-bottom: .75rem; }
+article, #split, #receipts details { border-top: 1px solid var(--line); }
+article { padding: 1rem 0; }
+article:last-child { padding-bottom: 0; }
+article h3 { margin: 0; display: flex; align-items: center; gap: .5rem; }
+article .light { min-height: 44px; font-size: .9rem; padding: .5rem .8rem; }
+.letter { flex: none; display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--ice); color: #19378e; font-weight: 750; }
+.urgent, #error { color: #9e361b; background: #ffede5; }
+.large { color: #724904; background: #fff0cd; }
+.done, #feedback, #checked { color: #135740; background: #e6f6ef; }
+.note, #feedback, #error, #checked { border-radius: .7rem; padding: .8rem; margin-top: .9rem; font-size: .92rem; }
+.note { background: var(--ice); }
+#proposal, #next { margin-top: 1rem; }
+#split h3 { margin-bottom: .6rem; }
+.line { padding: .45rem 0; font-size: .94rem; }
+.line + .muted { font-size: .85rem; }
+.strip { display: flex; height: .65rem; border-radius: .4rem; overflow: hidden; margin: .4rem 0; }
+.slice-A { background: #254ec4; }
+.slice-B { background: #d6633a; }
+.slice-C { background: #139780; }
+.slice-D { background: #7156b4; }
+.slice-E { background: #ba4478; }
+.slice-F { background: #e3a826; }
+#checked.mismatch { color: #9e361b; background: #ffede5; }
+#alternatives p { font-size: .92rem; margin-bottom: .7rem; }
+#checkout { background: #fff3d4; border-radius: .85rem; padding: .3rem 1rem 1rem; margin-top: .65rem; }
+#pending { font-weight: 600; }
+textarea { font: .87rem/1.5 monospace; }
+#receipts summary { color: var(--ink); }
+@media (max-width: 53rem) {
+  .columns, .accounts { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: minmax(0,1fr) 25%; }
+  .accounts { gap: .35rem; }
+}
+@media (max-width: 38rem) {
+  header { padding: .45rem 0; }
+  .brand { font-size: 1.16rem; gap: .3rem; }
+  .brand svg { width: 27px; }
+  .hero { grid-template-columns: 68% 1fr; gap: .6rem; border-radius: 1.15rem; padding-block: 1.15rem; }
+  .heroText { display: contents; }
+  .flag, .stats { grid-column: 1 / -1; justify-self: start; }
+  .stats { width: 100%; }
+  .pets { grid-column: 2; grid-row: 2; align-self: center; border-bottom: 3px solid #9abbff; }
+  h1 { margin: 0; font-size: clamp(1.7rem, 7.8vw, 2.35rem); }
+  .hero .flow { gap: 0 .65rem; }
+  #goal, #count, .hero p, .watch a { font-size: .84rem; }
+  .watch { display: grid; grid-template-columns: 1fr 1fr auto; gap: .35rem; margin: .3rem 0; }
+  .watch a:not(:last-child) { display: grid; grid-template-columns: auto 1fr; gap: 0 .3rem; line-height: 1.25; align-content: center; }
+  .watch a:not(:last-child)::before { grid-row: 1 / 3; }
+  .watch span { grid-column: 2; }
+  #tune { margin-left: 0; max-width: 7rem; }
+  .panel { border-radius: 1rem; }
+  .inputs { gap: .55rem; }
+  .flag,.tag { font-size: .76rem; }
+  input, select { padding: .58rem; }
+}
+@media (max-width: 22rem) {
+  .watch { grid-template-columns: 1fr 1fr; }
+  #tune { grid-column: 1 / -1; }
+  .pets { display: none; }
+  h1 { grid-column: 1 / -1; }
+  .inputs { grid-template-columns: 1fr; }
+}
+.tags { margin: 0; }</style>
+</head>
+<body>
+  <a href="#plan" class="skip">Skip to gift simulator</a>
+  <header class="flow">
+    <strong class="brand"><svg width="33" height="33" viewBox="0 0 40 40" aria-hidden="true">
+      <rect width="40" height="40" rx="13" fill="#254ec4"/>
+      <g fill="#fff4ce" transform="rotate(-15 20 20)"><ellipse cx="9" cy="17" rx="3" ry="4"/><ellipse cx="16" cy="11" rx="3" ry="4.5"/>
+      <ellipse cx="24" cy="11" rx="3" ry="4.5"/><ellipse cx="31" cy="17" rx="3" ry="4"/>
+      <path d="M11 27 Q20 8 29 27 C32 36 23 31 20 31 S8 36 11 27"/></g>
+    </svg>Care Ledger</strong>
+    <nav class="flow" aria-label="Sections"><a href="#bills">Bills</a><a href="#history">Audit</a><button id="reset" class="link">Reset</button></nav>
+  </header>
+  <div id="resetBox" class="panel" hidden>
+    <p>Clear all simulated attempts and return to the original settings?</p>
+    <div class="actions"><button id="keep">Keep session</button><button class="light" id="clear">Clear demo</button></div>
+  </div>
+  <main>
+    <noscript>Enable local JavaScript to try this simulator.</noscript>
+    <section class="hero" aria-labelledby="title">
+      <div class="heroText">
+        <span class="flag">Simulation only · No real money</span>
+        <h1 id="title">Six bills. One rescue fund.</h1>
+        <div class="stats"><div class="flow"><div><strong id="total"></strong> <span id="goal"></span></div><span id="count"></span></div>
+        <progress id="progress" aria-label="Simulated campaign funding" value="0" max="50000"></progress>
+        <p id="remaining"></p></div>
+      </div>
+      <svg class="pets" viewBox="0 0 332 204" aria-hidden="true" fill="none" stroke="#132957" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="158" cy="106" r="99" fill="#9abbff" stroke="none"/>
+        <path d="M173 46c-22-11-14-29 0-18 14-14 24 4 0 18Z" fill="#ff9676" transform="rotate(12 173 34)"/>
+        <path d="M35 44v24m-12-12h24m235-23v16m-8-8h16" stroke="#ffdf78" stroke-width="6"/>
+        <path d="M45 202q-5-32 19-62h68q28 27 29 62" fill="#fff8e7"/>
+        <path d="M45 96Q41 54 88 49q57-5 67 60 9 58-51 59-68 2-59-72Z" fill="#fff8e7"/>
+        <path d="M63 59Q43 51 22 95q-13 32 9 31 24-2 32-67Zm56-6q48-4 56 44 3 27-18 24-16-5-38-68Z" fill="#d48647"/>
+        <ellipse cx="75" cy="97" rx="20" ry="29" fill="#f2b466" stroke="none" transform="rotate(19 75 97)"/>
+        <path d="M75 95v5m46-6v5" stroke-width="8"/>
+        <path d="M92 133q-1 22 11 21t10-21" fill="#ff9676"/>
+        <path d="M81 130q11 14 20-4 10 16 21 1"/>
+        <path d="M90 114q9-7 21 0-9 21-21 0Z" fill="#132957"/>
+        <path d="M60 163q38 22 81-2l-2 14q-38 23-78 1Z" fill="#ff9676"/>
+        <circle cx="102" cy="185" r="9" fill="#ffdf78"/>
+        <path d="M270 199q36-3 32-30t17-13q16 44-23 51" fill="#fbc35b"/>
+        <path d="M183 210q-1-47 38-59h40q31 13 30 60" fill="#ffcf65"/>
+        <path d="M181 119l-4-51 39 22q16-5 36-1l34-29-1 57q27 53-44 56-88 3-60-54Z" fill="#ffcf65"/>
+        <path d="M214 92l5 14m12-17 2 13m13-13-1 13" stroke="#d48647" stroke-width="6"/>
+        <path d="M201 123q6-10 14-2m39-2q7-10 14 0m-49 22q7 8 16-4 8 10 15 1"/>
+        <path d="M228 130l11-1-5 7Z" fill="#132957"/>
+        <path d="M194 135l-27-3m28 12-26 6m107-17 27-6m-27 15 26 3" stroke-width="3"/>
+        <path d="M20 199h287" stroke="#fff8e7" stroke-width="9"/>
+        <path d="M29 202q-3-23 17-23t18 23Zm97 0q-3-23 17-23t18 23Z" fill="#fff8e7"/>
+        <path d="M180 202q0-19 18-19t15 19Zm79 0q0-19 18-19t15 19Z" fill="#ffcf65"/>
+      </svg>
+    </section>
+    <div class="watch flow" aria-live="polite"><a id="urgent" href="#bills"></a><a id="large" href="#bills"></a><a href="#settings" id="tune">Adjust alerts</a></div>
+    <div class="columns">
+      <section class="panel" id="plan" aria-labelledby="heading">
+        <div class="flow"><h2 id="heading" tabindex="-1">Plan a gift</h2><span class="tag">Demo · MYR</span></div>
+        <p class="muted" id="intro">Try a split with fictional funds. Nothing is charged.</p>
+        <fieldset id="choices">
+          <legend class="sr">Gift settings</legend>
+          <div class="inputs"><div><label for="amount">Amount in RM</label><input id="amount" inputmode="decimal" autocomplete="off" value="80.00" aria-describedby="scopeNote error"></div>
+          <div><label for="payer">Simulated payer</label><select id="payer"></select></div></div>
+          <div class="flow"><label for="scope">Destination</label><button class="link" id="fill">Use maximum</button></div>
+          <select id="scope" aria-describedby="scopeNote"></select>
+          <p id="scopeNote" class="muted"></p>
+          <label for="policy">Split strategy</label><select id="policy"></select>
+          <p id="explain" class="muted"></p>
+        </fieldset>
+        <p id="error" role="alert" hidden></p>
+        <div id="proposal">
+          <div id="split"></div><p id="after" aria-live="polite" class="note"></p>
+          <details id="compare"><summary>Compare all four splits</summary><div id="alternatives"></div></details>
+        </div>
+        <button id="review" class="wide" disabled>Enter a valid amount</button>
+        <section id="checkout" hidden aria-labelledby="confirm">
+          <h3 id="confirm" tabindex="-1">Choose a simulated outcome</h3>
+          <p id="pending"></p><div class="actions" id="actions"></div>
+        </section>
+        <p id="feedback" role="status" tabindex="-1"></p>
+        <button id="next" class="wide" hidden>Plan another gift</button>
+      </section>
+      <section id="bills" class="panel" aria-labelledby="billHeading">
+        <div class="flow"><h2 id="billHeading">Rescue bills</h2><a href="#plan">Plan a gift</a></div>
+        <p class="muted">Three fictional rescues. Deadlines stay fixed.</p>
+        <details id="settings"><summary>Alert settings</summary>
+          <div class="inputs"><div><label for="size">Goal at least</label><select id="size"></select></div>
+          <div><label for="days">Due within</label><select id="days"></select></div></div>
+          <p class="muted">Alerts cover all open bills. They never change the split or override your destination.</p>
+        </details>
+        <div id="needs"></div>
+      </section>
+    </div>
+    <section id="history" class="panel" aria-labelledby="auditHeading">
+      <div class="flow"><h2 id="auditHeading">Audit the ledger</h2><span class="tag">Simulation only</span></div>
+      <p class="muted">Only simulated successes count. All funds stay in this tab until reset or reload. No transfers or fees.</p>
+      <div class="accounts"><div><h3>From payers</h3><div id="sources"></div></div>
+        <div><h3>To rescue balances</h3><div id="destinations"></div></div></div>
+      <p id="balance" class="note"></p>
+      <div class="actions"><button id="verify">Check every split</button><button id="export" class="light" aria-expanded="false" aria-controls="data">Show JSON</button>
+        <button id="download" class="light">Download .json</button></div>
+      <p id="checked" role="status"></p>
+      <div id="data" hidden><label for="json">Copy this simulation record before leaving. Amounts are in sen.</label><textarea id="json" rows="8" readonly></textarea></div>
+      <h3>Attempt history</h3><div id="receipts"></div>
+    </section>
+    <footer>Care Ledger · A fictional fundraising exercise. No account, payment service, tax receipt or proof of care.</footer>
+  </main>
+  <script>/* Care Ledger. All examples are synthetic. Monetary amounts are integer MYR sen. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.CareLedger = api;
+})(globalThis, function () {
+  'use strict';
+
+  function check(ok, message) {
+    if (!ok) throw new Error(message);
+  }
+
+  function freeze(value) {
+    if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+      Object.values(value).forEach(freeze);
+      Object.freeze(value);
+    }
+    return value;
+  }
+
+  const partners = freeze({
+    lane: 'Puddle Lane Rescue',
+    loft: 'Lantern Loft Rescue',
+    ferry: 'Fern Ferry Foster'
+  });
+  const payers = freeze({individual: 'Sample neighbour', sponsor: 'Sample corner shop'});
+  const policies = freeze({
+    balanced: 'Balance coverage', bundle: 'Close priority bills',
+    due: 'Earliest due first', small: 'Smallest gap first'
+  });
+  const bills = freeze([
+    // id, recipient, group, simulated days to deadline, service, units, unit price in sen
+    ['A', 'lane', 'Dogs', 1, 'Post-op checks', 2, 4000],
+    ['B', 'loft', 'Cats', 1, 'Wound dressing', 1, 4500],
+    ['C', 'ferry', 'Mixed', 2, 'Foster food packs', 7, 500],
+    ['D', 'loft', 'Cats', 3, 'Vaccine vouchers', 4, 2500],
+    ['E', 'lane', 'Dogs', 5, 'Recovery collars', 3, 2000],
+    ['F', 'ferry', 'Mixed', 6, 'Transport crates', 6, 3000]
+  ].map(([id, partner, group, days, item, units, price]) => ({
+    id, partner, group, days, item, units, price,
+    goal: units * price, points: days === 1 ? 3 : days <= 3 ? 2 : 1
+  })));
+  const sum = (rows, fn) => rows.reduce((n, row) => n + fn(row), 0);
+  const goal = sum(bills, b => b.goal);
+  const scopes = freeze({
+    all: 'All six bills',
+    ...partners,
+    ...Object.fromEntries(bills.map(b => [b.id, b.id + ' · ' + b.item]))
+  });
+  const known = (map, key) => typeof key === 'string' && Object.hasOwn(map, key);
+  const inScope = (b, scope) => scope === 'all' || b.partner === scope || b.id === scope;
+  const outcomes = ['success', 'cancelled', 'failed'];
+  const byId = (a, b) => a.id < b.id ? -1 : a.id === b.id ? 0 : 1;
+  const dueFirst = (a, b) => a.days - b.days || byId(a, b);
+
+  function parseAmount(raw) {
+    check(typeof raw === 'string' && /^(0|[1-9][0-9]{0,5})(\.[0-9]{1,2})?$/.test(raw),
+      'Use an amount like 20 or 20.50 without a currency sign or commas.');
+    const [whole, fraction = ''] = raw.split('.');
+    const amount = 100 * Number(whole) + Number(fraction.padEnd(2, '0'));
+    check(amount > 0, 'Enter at least RM 0.01.');
+    return amount;
+  }
+
+  function money(sen) {
+    check(Number.isSafeInteger(sen), 'Expected whole sen.');
+    return (sen < 0 ? '−' : '') + 'RM ' + (Math.abs(sen) / 100).toFixed(2);
+  }
+
+  function opening() {
+    return Object.fromEntries(bills.map(b => [b.id, 0]));
+  }
+
+  function board(paid, scope = 'all') {
+    check(known(scopes, scope), 'Unknown destination.');
+    return bills.filter(b => inScope(b, scope)).map(b => {
+      const n = paid[b.id];
+      check(Number.isSafeInteger(n) && n >= 0 && n <= b.goal, 'Balance outside the bill limit.');
+      return {...b, paid: n, gap: b.goal - n};
+    });
+  }
+
+  function scopeInfo(paid, scope) {
+    const rows = board(paid);
+    check(known(scopes, scope), 'Unknown destination.');
+    const matching = rows.filter(b => inScope(b, scope) && b.gap);
+    return {
+      available: sum(matching, b => b.gap),
+      eligible: matching.map(b => b.id),
+      excluded: rows.filter(b => b.gap && !inScope(b, scope)).map(b => b.id)
+    };
+  }
+
+  // Alert labels describe open bills across the entire campaign. They are never permissions.
+  function alerts(paid, scope, largeSen = 10000, days = 1) {
+    check(Number.isSafeInteger(largeSen) && largeSen > 0 && Number.isSafeInteger(days) && days >= 1,
+      'Use a positive bill size and a whole number of days.');
+    const {eligible} = scopeInfo(paid, scope);
+    const open = board(paid).filter(b => b.gap).map(b => ({...b, eligible: eligible.includes(b.id)}));
+    return {large: open.filter(b => b.goal >= largeSen), urgent: open.filter(b => b.days <= days)};
+  }
+
+  function projected(paid, plan) {
+    const copy = {...paid};
+    for (const line of plan.lines) copy[line.id] = line.after;
+    return copy;
+  }
+
+  // Reserve one fifth, rounded up. Compare fractions by exact cross multiplication.
+  // Temporary rows are private to the quote. No balances change until success.
+  function level(rows, budget) {
+    for (let i = 0; i < budget; i++) {
+      let best;
+      for (const b of rows) {
+        if (!b.gap) continue;
+        if (!best || b.paid * best.goal < best.paid * b.goal ||
+          (b.paid * best.goal === best.paid * b.goal && b.goal > best.goal)) best = b;
+      }
+      best.paid++;
+      best.gap--;
+    }
+  }
+
+  // Candidates are already in due/date and ID order. At equal score and count,
+  // prefer the lexicographically earliest list of ranks (one digit per rank).
+  function bestSubset(rows, amount) {
+    let best = {score: 0, count: 0, ranks: ''};
+    for (let mask = 1; mask < (1 << rows.length); mask++) {
+      let cost = 0, score = 0, ranks = '';
+      for (let i = 0; i < rows.length; i++) {
+        if (mask & (1 << i)) {
+          cost += rows[i].gap;
+          score += rows[i].points;
+          ranks += i;
+        }
+      }
+      const count = ranks.length;
+      if (cost <= amount && (score > best.score ||
+        (score === best.score && (count > best.count ||
+          (count === best.count && ranks < best.ranks))))) {
+        best = {score, count, ranks};
+      }
+    }
+    return new Set([...best.ranks].map(i => rows[i].id));
+  }
+
+  function quote(paid, {payer, scope, amount, policy}) {
+    check(known(payers, payer) && known(policies, policy), 'Select a payer and a strategy.');
+    check(known(scopes, scope), 'Select a destination.');
+    const rows = board(paid, scope).filter(b => b.gap).sort(dueFirst);
+    const available = sum(rows, b => b.gap);
+    check(available > 0, 'Fully funded. Choose another destination or reset the demo.');
+    check(Number.isSafeInteger(amount) && amount > 0, 'Amount must be positive whole sen.');
+    check(amount <= available, 'Only ' + money(available) + ' remains here. Lower the gift or change destination.');
+    const reserve = policy === 'balanced' ? Math.ceil(amount / 5) : 0;
+    if (reserve) level(rows, reserve);
+    let left = amount - reserve;
+    const open = rows.filter(b => b.gap);
+    if (policy === 'small') open.sort((a, b) => a.gap - b.gap || dueFirst(a, b));
+    if (policy === 'bundle' || policy === 'balanced') {
+      const chosen = bestSubset(open, left);
+      open.sort((a, b) => Number(chosen.has(b.id)) - Number(chosen.has(a.id)) || dueFirst(a, b));
+    }
+    const lines = [];
+    // Preserve spending order for the three baselines. Combine both passes for each bill.
+    for (const b of [...open, ...rows.filter(b => !b.gap)]) {
+      const extra = Math.min(left, b.gap);
+      left -= extra;
+      const before = paid[b.id], after = b.paid + extra;
+      if (after > before) lines.push({id: b.id, partner: b.partner, before, sen: after - before,
+        levelSen: b.paid - before, after, points: after === b.goal ? b.points : 0});
+    }
+    check(left === 0 && sum(lines, l => l.sen) === amount, 'Unallocated amount.');
+    return freeze({payer, scope, amount, policy, lines, score: sum(lines, l => l.points)});
+  }
+
+  // Independent accounting replay. An attempt's "lines" describe its proposed
+  // split. Only successful attempts move the balances. No external side effects.
+  function audit(attempts) {
+    check(Array.isArray(attempts), 'Expected an attempt list.');
+    const paid = opening();
+    const receipts = [];
+    let total = 0, lastId = 0, successes = 0;
+    for (const [i, a] of attempts.entries()) {
+      check(Number.isSafeInteger(a.id) && a.id > lastId, 'Duplicate or unordered attempt ID.');
+      lastId = a.id;
+      check(outcomes.includes(a.status) || (a.status === 'pending' && i === attempts.length - 1),
+        'Unknown or misplaced payment status.');
+      check(known(payers, a.payer) && known(scopes, a.scope) && known(policies, a.policy),
+        'Unknown account, destination or strategy.');
+      check(Array.isArray(a.lines) && a.lines.length && Number.isSafeInteger(a.amount) && a.amount > 0,
+        'Invalid proposal.');
+      const seen = new Set();
+      let subtotal = 0, score = 0, leveled = 0;
+      for (const line of a.lines) {
+        const b = bills.find(row => row.id === line.id);
+        check(b && b.partner === line.partner && inScope(b, a.scope) && !seen.has(b.id),
+          'Invalid, repeated or out-of-scope bill.');
+        seen.add(b.id);
+        check(line.before === paid[b.id] && Number.isSafeInteger(line.sen) && line.sen > 0 &&
+          line.before + line.sen === line.after && line.after <= b.goal, 'Split or balance mismatch.');
+        check(line.points === (line.after === b.goal ? b.points : 0), 'Line score mismatch.');
+        check(Number.isSafeInteger(line.levelSen) && line.levelSen >= 0 && line.levelSen <= line.sen,
+          'Invalid coverage share.');
+        leveled += line.levelSen;
+        subtotal += line.sen;
+        score += line.points;
+        if (a.status === 'success') paid[b.id] = line.after;
+      }
+      check(leveled === (a.policy === 'balanced' ? Math.ceil(a.amount / 5) : 0), 'Coverage share mismatch.');
+      check(a.amount === subtotal && a.score === score, 'Proposal total or points mismatch.');
+      const posted = a.status === 'success' ? a.amount : 0;
+      if (posted) successes++;
+      total += posted;
+      receipts.push({...a, posted, runningTotal: total});
+    }
+    const rows = board(paid);
+    const byPartner = Object.fromEntries(Object.keys(partners).map(key =>
+      [key, sum(rows.filter(b => b.partner === key), b => b.paid)]));
+    const byPayer = Object.fromEntries(Object.keys(payers).map(key =>
+      [key, sum(receipts.filter(r => r.payer === key), r => r.posted)]));
+    const open = sum(rows, b => b.gap);
+    check(total === goal - open && sum(Object.values(byPartner), n => n) === total &&
+      sum(Object.values(byPayer), n => n) === total, 'Ledger does not balance.');
+    return freeze({paid, byPartner, byPayer, total, goal, open, successes, receipts,
+      closed: rows.filter(b => !b.gap).length});
+  }
+
+  function sameData(a, b) {
+    if (a === b) return true;
+    if (!a || !b || typeof a !== 'object' || typeof b !== 'object' ||
+        Array.isArray(a) !== Array.isArray(b)) return false;
+    return Object.keys(a).length === Object.keys(b).length &&
+      Object.keys(a).every(key => Object.hasOwn(b, key) && sameData(a[key], b[key]));
+  }
+
+  // Verify a parsed export independently of the current session, including each quoted policy.
+  function verify(book) {
+    const {attempts, totalSen, ...header} = book;
+    check(sameData(header, {simulation: true, version: 2, currency: 'MYR',
+      bills, partners, payers, policies, scopes}), 'Unknown demo or catalog.');
+    const result = audit(attempts);
+    let paid = opening();
+    for (const a of attempts) {
+      const expected = quote(paid, a);
+      check(sameData(a, {...expected, id: a.id, status: a.status}), 'Proposal differs from policy.');
+      if (a.status === 'success') paid = projected(paid, expected);
+    }
+    check(sameData(paid, result.paid) && result.total === totalSen, 'Posted total differs from replay.');
+    return result;
+  }
+
+  function createSession() {
+    let sequence = 0;
+    let attempts = [];
+    let snapshot = audit(attempts);
+    const pending = () => attempts.at(-1)?.status === 'pending' ? attempts.at(-1) : null;
+    function commit(next) {
+      const result = audit(next);
+      attempts = next;
+      snapshot = result;
+      return snapshot.receipts.at(-1);
+    }
+    function begin(request) {
+      check(!pending(), 'Finish or cancel the current checkout first.');
+      const proposal = quote(snapshot.paid, request);
+      return commit([...attempts, {...proposal, id: ++sequence, status: 'pending'}]);
+    }
+    function settle(id, status) {
+      check(outcomes.includes(status), 'Unknown simulation outcome.');
+      const row = snapshot.receipts.find(r => r.id === id);
+      check(row, 'Unknown or expired checkout.');
+      if (row.status === status) return row;
+      check(row.status === 'pending' && pending()?.id === id, 'This checkout has already ended.');
+      return commit([...attempts.slice(0, -1), {...pending(), status}]);
+    }
+    return freeze({
+      read: () => snapshot, begin, settle,
+      reset: () => { commit([]); }, // Never recycle an ID while this page lives.
+      exportBook: () => JSON.stringify({simulation: true, version: 2, currency: 'MYR',
+        bills, partners, payers, policies, scopes, attempts, totalSen: snapshot.total}, null, 2)
+    });
+  }
+
+  return freeze({partners, payers, bills, policies, scopes, goal, parseAmount, money, opening,
+    board, scopeInfo, alerts, projected, quote, audit, verify, createSession});
+});</script>
+  <script>/* Care Ledger. All controls and balances live in this page. */
+(function (C, doc) {
+  'use strict';
+  if (!doc) return;
+  const $ = id => doc.getElementById(id);
+  const {money, partners, scopes, policies, payers} = C;
+  const session = C.createSession();
+  const labels = {pending: 'Pending', success: 'Success', cancelled: 'Cancelled', failed: 'Failed'};
+  const reasons = {
+    balanced: '20% rounded up to a sen goes to bills with the lowest funding percentage. Larger goals win ties. The rest uses priority points. Urgent bills may wait.',
+    bundle: 'Close the highest scoring set of bills. Small bills can crowd out a larger one. Any change goes to the earliest open bill.',
+    due: 'Pay in deadline order. If two bills are due together, use the bill letter.',
+    small: 'Start with the smallest remaining gap. Break ties by deadline, then bill letter.'
+  };
+  const bill = id => C.bills.find(row => row.id === id);
+  const groups = (paid, scope) => C.alerts(paid, scope, Number($('size').value), Number($('days').value));
+  const list = rows => rows.map(b => b.id).join(', ') || 'none';
+  const ref = row => 'Demo #' + row.id + ' · ' + labels[row.status];
+  let completed = false;
+  const pending = () => session.read().receipts.at(-1)?.status === 'pending';
+
+  function add(parent, tag, text, css = '') {
+    const el = doc.createElement(tag);
+    el.textContent = text;
+    el.className = css;
+    parent.append(el);
+    return el;
+  }
+  function button(parent, text, fn, css = '') {
+    const el = add(parent, 'button', text, css);
+    el.type = 'button';
+    el.addEventListener('click', fn);
+    return el;
+  }
+  function options(id, values) {
+    for (const [key, name] of Object.entries(values)) add($(id), 'option', name).value = key;
+  }
+  function pair(parent, label, amount) {
+    const line = add(parent, 'div', '', 'flow line');
+    add(line, 'span', label);
+    add(line, 'strong', amount);
+  }
+  function showLines(parent, row) {
+    for (const l of row.lines) {
+      const b = bill(l.id);
+      pair(parent, b.id + ' · ' + b.item, money(l.sen));
+      const note = partners[l.partner] + ' · ' + money(l.before) + ' → ' + money(l.after) +
+        (l.points ? ' · funded' : ' · ' + money(b.goal - l.after) + ' left');
+      add(parent, 'div', note + (l.levelSen ? ' · includes ' + money(l.levelSen) + ' for coverage' : ''), 'muted');
+    }
+  }
+  function showSplit(row) {
+    const paid = session.read().paid;
+    const projected = C.projected(paid, row);
+    const alerts = groups(projected, row.scope);
+    const area = $('split');
+    area.replaceChildren();
+    add(area, 'h3', 'Proposed split · ' + money(row.amount));
+    showLines(area, row);
+    const closed = list(row.lines.filter(l => l.points));
+    $('after').textContent = 'If successful · Newly funded ' + closed + '. Urgent still open ' +
+      list(alerts.urgent) + '. Large still open ' + list(alerts.large) + '.';
+  }
+  function compare(request) {
+    const area = $('alternatives');
+    area.replaceChildren();
+    const paid = session.read().paid;
+    for (const [policy, label] of Object.entries(policies)) {
+      const result = policy === request.policy ? request : C.quote(paid, {...request, policy});
+      const p = add(area, 'p', '');
+      add(p, 'strong', label + (policy === request.policy ? ' · selected' : ''));
+      const strip = add(p, 'span', '', 'strip');
+      strip.setAttribute('aria-hidden', 'true');
+      for (const line of result.lines) {
+        const slice = add(strip, 'span', '', 'slice-' + line.id);
+        slice.style.flexGrow = String(line.sen);
+      }
+      add(p, 'span', result.lines.map(l => l.id + ' ' + money(l.sen)).join(' · '));
+      add(p, 'br', '');
+      add(p, 'span', 'Closes ' + list(result.lines.filter(l => l.points)) + ' · ' + result.score +
+        ' pts · Urgent still open ' + list(groups(C.projected(paid, result), request.scope).urgent), 'muted');
+    }
+    add(area, 'p', 'Closing a bill earns 3 points for day one, 2 for days two or three, and 1 later. Equal scores favor more closures, then earlier deadlines and letters. These are planning weights only.', 'muted');
+  }
+  function preview() {
+    if (pending() || completed) return;
+    const scope = $('scope').value, policy = $('policy').value;
+    const paid = session.read().paid;
+    const {available, eligible, excluded} = C.scopeInfo(paid, scope);
+    $('scopeNote').textContent = 'Limit ' + money(available) + ' · Open here ' + (eligible.join(', ') || 'none') +
+      '. ' + (excluded.length ? 'Your choice excludes ' + excluded.join(', ') + '. No spillover.' : 'No other open bills.');
+    $('fill').disabled = !available;
+    $('explain').textContent = reasons[policy];
+    $('error').hidden = true;
+    $('error').textContent = '';
+    $('amount').removeAttribute('aria-invalid');
+    $('proposal').hidden = true;
+    $('review').disabled = true;
+    $('review').textContent = available ? 'Enter a valid amount' : 'Choose an open destination';
+    $('split').replaceChildren();
+    $('alternatives').replaceChildren();
+    $('after').textContent = '';
+    let row;
+    try {
+      row = C.quote(paid, {scope, payer: $('payer').value, policy, amount: C.parseAmount($('amount').value)});
+    } catch (e) {
+      $('amount').setAttribute('aria-invalid', 'true');
+      $('error').textContent = e.message + ' Nothing was recorded.';
+      $('error').hidden = false;
+      return;
+    }
+    showSplit(row);
+    compare(row);
+    $('proposal').hidden = false;
+    $('review').disabled = false;
+    $('review').textContent = 'Review simulated gift · ' + money(row.amount);
+    return row;
+  }
+  function showBills(s) {
+    const scope = completed ? 'all' : $('scope').value;
+    const {eligible} = C.scopeInfo(s.paid, scope);
+    const {urgent, large} = groups(s.paid, scope);
+    for (const [id, title, rows] of [['urgent','Urgent',urgent], ['large','Large',large]]) {
+      $(id).replaceChildren(title + ' open · ');
+      add($(id), 'span', list(rows));
+      $(id).classList.toggle('clear', !rows.length);
+    }
+    const area = $('needs');
+    area.replaceChildren();
+    for (const b of C.board(s.paid)) {
+      const card = add(area, 'article', '');
+      const top = add(card, 'div', '', 'flow');
+      const name = add(top, 'h3', '');
+      add(name, 'span', b.id, 'letter');
+      add(name, 'span', b.item);
+      const tags = add(top, 'div', '', 'actions tags');
+      if (urgent.some(r => r.id === b.id)) add(tags, 'span', 'Urgent', 'tag urgent');
+      if (large.some(r => r.id === b.id)) add(tags, 'span', 'Large', 'tag large');
+      if (!b.gap) add(tags, 'span', 'Funded', 'tag done');
+      if (!tags.childElementCount) tags.remove();
+      add(card, 'p', partners[b.partner] + ' · Due in ' + b.days + (b.days === 1 ? ' day' : ' days'), 'muted');
+      add(card, 'p', b.units + ' × ' + money(b.price) + ' · ' + money(b.paid) + ' of ' + money(b.goal) + ' funded', 'muted');
+      const bar = add(card, 'progress', '');
+      bar.max = b.goal;
+      bar.value = b.paid;
+      bar.setAttribute('aria-label', b.item + ' simulated funding');
+      if (!b.gap) continue;
+      const bottom = add(card, 'div', '', 'flow');
+      const excluded = !eligible.includes(b.id);
+      add(bottom, 'strong', money(b.gap) + ' left' + (excluded ? ' · Outside scope' : ''));
+      button(bottom, 'Choose ' + b.id, () => {
+        if (pending()) return;
+        plan(b.id, b.gap);
+      }, 'light').disabled = pending();
+    }
+  }
+  function history(s) {
+    for (const [id, totals, names] of [['sources', s.byPayer, payers], ['destinations', s.byPartner, partners]]) {
+      $(id).replaceChildren();
+      for (const [key, sen] of Object.entries(totals)) pair($(id), names[key], money(sen));
+    }
+    $('balance').textContent = 'Payers ' + money(s.total) + ' = rescue balances ' + money(s.total) +
+      ' · ' + s.successes + ' successful · ' + money(s.open) + ' left';
+    $('json').value = $('data').hidden ? '' : session.exportBook();
+    $('checked').textContent = '';
+    $('checked').classList.remove('mismatch');
+    const area = $('receipts');
+    area.replaceChildren();
+    if (!s.receipts.length) add(area, 'p', 'No attempts yet.', 'muted');
+    for (const row of s.receipts.slice().reverse()) {
+      const entry = add(area, 'details', '');
+      entry.open = row === s.receipts.at(-1);
+      add(entry, 'summary', ref(row) + ' · ' + money(row.posted) + ' posted');
+      add(entry, 'p', payers[row.payer] + ' · ' + scopes[row.scope] + ' · ' + policies[row.policy]);
+      if (row.posted) showLines(entry, row);
+      else add(entry, 'p', money(row.amount) + ' proposed. No funds posted.');
+      add(entry, 'p', 'Simulated total after this attempt · ' + money(row.runningTotal), 'muted');
+    }
+  }
+  function render() {
+    const s = session.read(), last = s.receipts.at(-1);
+    const locked = pending();
+    $('total').textContent = money(s.total);
+    $('goal').textContent = 'of ' + money(s.goal);
+    $('count').textContent = s.closed + ' of 6 funded';
+    $('progress').value = s.total;
+    $('remaining').textContent = s.open ? money(s.open) + ' still needed' : 'All bills funded in this simulation';
+    $('heading').textContent = locked ? 'Review your split' : completed ?
+      (s.open ? 'Gift recorded' : 'All six bills funded') : 'Plan a gift';
+    $('choices').disabled = locked;
+    $('intro').textContent = completed ? 'This record covers a simulation only. No money moved.' :
+      locked ? 'Check the destination and split before choosing an outcome.' :
+      'Try a split with fictional funds. Nothing is charged.';
+    $('choices').hidden = completed || locked;
+    $('review').hidden = locked || completed;
+    $('compare').hidden = locked;
+    $('checkout').hidden = !locked;
+    $('next').hidden = !completed || !s.open;
+    $('actions').replaceChildren();
+    $('proposal').hidden = completed;
+    if (locked) {
+      showSplit(last);
+      $('pending').textContent = payers[last.payer] + ' · ' + money(last.amount) + ' · ' + scopes[last.scope] +
+        ' · ' + policies[last.policy] + '. No real payment.';
+      for (const [status, label] of [['success','Simulate success'],['failed','Simulate failure'],['cancelled','Cancel']]) {
+        button($('actions'), label, () => settle(last.id, status), status === 'success' ? '' : 'light');
+      }
+    } else if (!completed) preview();
+    showBills(s);
+    history(s);
+  }
+  function settle(id, status) {
+    if (!pending() || session.read().receipts.at(-1).id !== id) return;
+    const row = session.settle(id, status);
+    completed = Boolean(row.posted);
+    render();
+    $('feedback').textContent = ref(row) + '. ' + (completed ?
+      money(row.posted) + ' credited in the simulation. See Audit for the split.' :
+      'Nothing posted. Review again to retry.');
+    $('feedback').focus();
+  }
+  function plan(scope, amount) {
+    completed = false;
+    $('scope').value = scope;
+    $('amount').value = (amount / 100).toFixed(2);
+    $('feedback').textContent = '';
+    $('compare').open = false;
+    render();
+    $('amount').focus();
+  }
+  options('scope', scopes);
+  options('policy', policies);
+  options('payer', {individual: 'Neighbour', sponsor: 'Corner shop'});
+  options('size', {5000:'RM 50', 10000:'RM 100', 15000:'RM 150', 18000:'RM 180'});
+  options('days', {1:'1 day', 2:'2 days', 3:'3 days', 5:'5 days', 6:'6 days'});
+  $('size').value = '10000';
+  $('amount').addEventListener('input', preview);
+  for (const id of ['payer','policy']) $(id).addEventListener('change', preview);
+  for (const id of ['scope','days','size']) $(id).addEventListener('change', () => {
+    if (pending()) showSplit(session.read().receipts.at(-1));
+    else preview();
+    showBills(session.read());
+  });
+  $('tune').addEventListener('click', () => { $('settings').open = true; });
+  $('fill').addEventListener('click', () => {
+    const {available} = C.scopeInfo(session.read().paid, $('scope').value);
+    $('amount').value = (available / 100).toFixed(2);
+    preview();
+  });
+  $('review').addEventListener('click', () => {
+    const row = preview();
+    if (!row) return;
+    session.begin(row);
+    $('feedback').textContent = '';
+    render();
+    $('heading').focus();
+  });
+  $('next').addEventListener('click', () => plan('all', Math.min(8000, session.read().open)));
+  $('verify').addEventListener('click', () => {
+    try {
+      const s = C.verify(JSON.parse(session.exportBook()));
+      const difference = s.total - Object.values(s.byPartner).reduce((sum, n) => sum + n, 0);
+      const unit = s.receipts.length === 1 ? ' attempt. ' : ' attempts. ';
+      $('checked').classList.remove('mismatch');
+      $('checked').textContent = 'Replayed ' + s.receipts.length + unit + 'Difference ' + difference + ' sen. ' +
+        money(s.total) + ' posted + ' + money(s.open) + ' open = ' + money(s.goal) + '. Simulation only.';
+    } catch {
+      $('checked').classList.add('mismatch');
+      $('checked').textContent = 'Replay mismatch. Check the JSON record.';
+    }
+  });
+  function toggleExport(show) {
+    $('data').hidden = !show;
+    $('export').setAttribute('aria-expanded', String(show));
+    $('export').textContent = show ? 'Hide JSON' : 'Show JSON';
+    $('json').value = show ? session.exportBook() : '';
+    if (show) $('json').focus();
+  }
+  $('export').addEventListener('click', () => toggleExport($('data').hidden));
+  $('download').addEventListener('click', () => {
+    const link = doc.createElement('a');
+    if (!('download' in link) || !globalThis.Blob || !globalThis.URL?.revokeObjectURL) {
+      return toggleExport(true);
+    }
+    let url;
+    try {
+      const blob = new Blob([session.exportBook()], {type: 'application/json'});
+      url = URL.createObjectURL?.(blob);
+      if (!url) return toggleExport(true);
+      link.href = url;
+      link.download = 'careledger-demo-ledger.json';
+      link.hidden = true;
+      doc.body.append(link);
+      link.click();
+    } catch {
+      toggleExport(true);
+    } finally {
+      link.remove();
+      // Allow the browser to start reading the local file before releasing it.
+      if (url) setTimeout(() => URL.revokeObjectURL?.(url), 1000);
+    }
+  });
+  $('reset').addEventListener('click', () => { $('resetBox').hidden = false; $('keep').focus(); });
+  $('keep').addEventListener('click', () => { $('resetBox').hidden = true; $('reset').focus(); });
+  $('clear').addEventListener('click', () => {
+    session.reset();
+    $('resetBox').hidden = true;
+    $('policy').value = 'balanced';
+    $('payer').value = 'individual';
+    $('size').value = '10000';
+    $('days').value = '1';
+    $('settings').open = false;
+    toggleExport(false);
+    plan('all', 8000);
+  });
+  render();
+})(globalThis.CareLedger, globalThis.document);</script>
+</body>
+</html>

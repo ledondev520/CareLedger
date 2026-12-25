@@ -1,0 +1,766 @@
+{
+  "synthetic": true,
+  "repetitions": 1000,
+  "starts": {
+    "pooled": 1000000,
+    "mixed": 2000000,
+    "directed": 3000000
+  },
+  "stride": 32,
+  "amounts": [
+    15,
+    25,
+    35,
+    45,
+    60,
+    80,
+    100,
+    125
+  ],
+  "destinations": {
+    "pooled": [
+      "all"
+    ],
+    "mixed": [
+      "all",
+      "all",
+      "all",
+      "lane",
+      "loft",
+      "ferry"
+    ],
+    "directed": [
+      "lane",
+      "loft",
+      "ferry",
+      "lane",
+      "loft",
+      "ferry",
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ]
+  },
+  "outcomes": [
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "success",
+    "cancelled",
+    "failed"
+  ],
+  "scenarios": {
+    "pooled": {
+      "totals": {
+        "balanced": {
+          "score": 7149,
+          "closed": 2885,
+          "urgent": 1616,
+          "urgentGapSen": 1308187,
+          "fZero": 0,
+          "fNoChance": 0,
+          "fAtLeast10Pct": 616,
+          "fClosed": 0,
+          "fSen": 2620756,
+          "totalSen": 23052000,
+          "rejected": 1,
+          "lostSen": 10000,
+          "lines": 24056,
+          "laneSen": 9243709,
+          "loftSen": 8093332,
+          "ferrySen": 5714959
+        },
+        "bundle": {
+          "score": 8127,
+          "closed": 3358,
+          "urgent": 1775,
+          "urgentGapSen": 891000,
+          "fZero": 835,
+          "fNoChance": 0,
+          "fAtLeast10Pct": 141,
+          "fClosed": 0,
+          "fSen": 943500,
+          "totalSen": 23052000,
+          "rejected": 1,
+          "lostSen": 10000,
+          "lines": 8148,
+          "laneSen": 9865500,
+          "loftSen": 8974000,
+          "ferrySen": 4212500
+        },
+        "due": {
+          "score": 7965,
+          "closed": 3153,
+          "urgent": 1837,
+          "urgentGapSen": 446000,
+          "fZero": 835,
+          "fNoChance": 0,
+          "fAtLeast10Pct": 141,
+          "fClosed": 0,
+          "fSen": 943500,
+          "totalSen": 23052000,
+          "rejected": 1,
+          "lostSen": 10000,
+          "lines": 8471,
+          "laneSen": 9406500,
+          "loftSen": 9819000,
+          "ferrySen": 3826500
+        },
+        "small": {
+          "score": 7700,
+          "closed": 3517,
+          "urgent": 1503,
+          "urgentGapSen": 2530000,
+          "fZero": 835,
+          "fNoChance": 0,
+          "fAtLeast10Pct": 141,
+          "fClosed": 0,
+          "fSen": 943500,
+          "totalSen": 23052000,
+          "rejected": 1,
+          "lostSen": 10000,
+          "lines": 9041,
+          "laneSen": 10970000,
+          "loftSen": 7639000,
+          "ferrySen": 4443000
+        }
+      },
+      "balancedMinusBundle": {
+        "score": {
+          "mean": -0.978,
+          "se": 0.032443,
+          "positive": 21,
+          "negative": 626
+        },
+        "closed": {
+          "mean": -0.473,
+          "se": 0.015796,
+          "positive": 0,
+          "negative": 473
+        },
+        "urgent": {
+          "mean": -0.159,
+          "se": 0.01288,
+          "positive": 14,
+          "negative": 171
+        },
+        "urgentGapSen": {
+          "mean": 417.187,
+          "se": 45.503139,
+          "positive": 240,
+          "negative": 85
+        },
+        "fZero": {
+          "mean": -0.835,
+          "se": 0.011744,
+          "positive": 0,
+          "negative": 835
+        },
+        "fNoChance": {
+          "mean": 0,
+          "se": 0,
+          "positive": 0,
+          "negative": 0
+        },
+        "fAtLeast10Pct": {
+          "mean": 0.475,
+          "se": 0.0158,
+          "positive": 475,
+          "negative": 0
+        },
+        "fClosed": {
+          "mean": 0,
+          "se": 0,
+          "positive": 0,
+          "negative": 0
+        },
+        "fSen": {
+          "mean": 1677.256,
+          "se": 28.860895,
+          "positive": 903,
+          "negative": 0
+        },
+        "totalSen": {
+          "mean": 0,
+          "se": 0,
+          "positive": 0,
+          "negative": 0
+        },
+        "rejected": {
+          "mean": 0,
+          "se": 0,
+          "positive": 0,
+          "negative": 0
+        },
+        "lostSen": {
+          "mean": 0,
+          "se": 0,
+          "positive": 0,
+          "negative": 0
+        },
+        "lines": {
+          "mean": 15.908,
+          "se": 0.131411,
+          "positive": 1000,
+          "negative": 0
+        },
+        "laneSen": {
+          "mean": -621.791,
+          "se": 85.826372,
+          "positive": 459,
+          "negative": 417
+        },
+        "loftSen": {
+          "mean": -880.668,
+          "se": 85.88892,
+          "positive": 350,
+          "negative": 476
+        },
+        "ferrySen": {
+          "mean": 1502.459,
+          "se": 46.771854,
+          "positive": 820,
+          "negative": 83
+        }
+      }
+    },
+    "mixed": {
+      "totals": {
+        "balanced": {
+          "score": 5627,
+          "closed": 2261,
+          "urgent": 1263,
+          "urgentGapSen": 3000768,
+          "fZero": 32,
+          "fNoChance": 32,
+          "fAtLeast10Pct": 538,
+          "fClosed": 3,
+          "fSen": 3707886,
+          "totalSen": 20897000,
+          "rejected": 239,
+          "lostSen": 1684500,
+          "lines": 15956,
+          "laneSen": 7594963,
+          "loftSen": 6739767,
+          "ferrySen": 6562270
+        },
+        "bundle": {
+          "score": 6565,
+          "closed": 2672,
+          "urgent": 1465,
+          "urgentGapSen": 2438500,
+          "fZero": 570,
+          "fNoChance": 32,
+          "fAtLeast10Pct": 374,
+          "fClosed": 5,
+          "fSen": 2832500,
+          "totalSen": 20987500,
+          "rejected": 233,
+          "lostSen": 1594000,
+          "lines": 7264,
+          "laneSen": 8048500,
+          "loftSen": 7136000,
+          "ferrySen": 5803000
+        },
+        "due": {
+          "score": 6224,
+          "closed": 2398,
+          "urgent": 1496,
+          "urgentGapSen": 1742000,
+          "fZero": 587,
+          "fNoChance": 32,
+          "fAtLeast10Pct": 343,
+          "fClosed": 2,
+          "fSen": 2556000,
+          "totalSen": 20713000,
+          "rejected": 269,
+          "lostSen": 1868500,
+          "lines": 7245,
+          "laneSen": 8334500,
+          "loftSen": 7185500,
+          "ferrySen": 5193000
+        },
+        "small": {
+          "score": 5875,
+          "closed": 2755,
+          "urgent": 1040,
+          "urgentGapSen": 5342000,
+          "fZero": 532,
+          "fNoChance": 32,
+          "fAtLeast10Pct": 405,
+          "fClosed": 9,
+          "fSen": 3165000,
+          "totalSen": 21076000,
+          "rejected": 222,
+          "lostSen": 1505500,
+          "lines": 7902,
+          "laneSen": 7915000,
+          "loftSen": 6702500,
+          "ferrySen": 6458500
+        }
+      },
+      "balancedMinusBundle": {
+        "score": {
+          "mean": -0.938,
+          "se": 0.040072,
+          "positive": 36,
+          "negative": 524
+        },
+        "closed": {
+          "mean": -0.411,
+          "se": 0.017331,
+          "positive": 11,
+          "negative": 405
+        },
+        "urgent": {
+          "mean": -0.202,
+          "se": 0.014947,
+          "positive": 28,
+          "negative": 227
+        },
+        "urgentGapSen": {
+          "mean": 562.268,
+          "se": 69.389568,
+          "positive": 458,
+          "negative": 153
+        },
+        "fZero": {
+          "mean": -0.538,
+          "se": 0.015774,
+          "positive": 0,
+          "negative": 538
+        },
+        "fNoChance": {
+          "mean": 0,
+          "se": 0,
+          "positive": 0,
+          "negative": 0
+        },
+        "fAtLeast10Pct": {
+          "mean": 0.164,
+          "se": 0.012699,
+          "positive": 176,
+          "negative": 12
+        },
+        "fClosed": {
+          "mean": -0.002,
+          "se": 0.002,
+          "positive": 1,
+          "negative": 3
+        },
+        "fSen": {
+          "mean": 875.386,
+          "se": 40.934233,
+          "positive": 760,
+          "negative": 58
+        },
+        "totalSen": {
+          "mean": -90.5,
+          "se": 63.612942,
+          "positive": 30,
+          "negative": 31
+        },
+        "rejected": {
+          "mean": 0.006,
+          "se": 0.009168,
+          "positive": 41,
+          "negative": 37
+        },
+        "lostSen": {
+          "mean": 90.5,
+          "se": 63.612942,
+          "positive": 31,
+          "negative": 30
+        },
+        "lines": {
+          "mean": 8.692,
+          "se": 0.134942,
+          "positive": 993,
+          "negative": 0
+        },
+        "laneSen": {
+          "mean": -453.537,
+          "se": 78.555474,
+          "positive": 389,
+          "negative": 460
+        },
+        "loftSen": {
+          "mean": -396.233,
+          "se": 76.039349,
+          "positive": 449,
+          "negative": 358
+        },
+        "ferrySen": {
+          "mean": 759.27,
+          "se": 53.818187,
+          "positive": 665,
+          "negative": 138
+        }
+      }
+    },
+    "directed": {
+      "totals": {
+        "balanced": {
+          "score": 2417,
+          "closed": 1001,
+          "urgent": 506,
+          "urgentGapSen": 7365162,
+          "fZero": 382,
+          "fNoChance": 382,
+          "fAtLeast10Pct": 469,
+          "fClosed": 2,
+          "fSen": 3818888,
+          "totalSen": 14665000,
+          "rejected": 1248,
+          "lostSen": 8405000,
+          "lines": 5781,
+          "laneSen": 4582500,
+          "loftSen": 4596500,
+          "ferrySen": 5486000
+        },
+        "bundle": {
+          "score": 2806,
+          "closed": 1159,
+          "urgent": 600,
+          "urgentGapSen": 7244500,
+          "fZero": 469,
+          "fNoChance": 382,
+          "fAtLeast10Pct": 469,
+          "fClosed": 2,
+          "fSen": 3775500,
+          "totalSen": 14752000,
+          "rejected": 1236,
+          "lostSen": 8318000,
+          "lines": 4794,
+          "laneSen": 4649500,
+          "loftSen": 4616500,
+          "ferrySen": 5486000
+        },
+        "due": {
+          "score": 2747,
+          "closed": 1094,
+          "urgent": 605,
+          "urgentGapSen": 6962500,
+          "fZero": 469,
+          "fNoChance": 382,
+          "fAtLeast10Pct": 469,
+          "fClosed": 2,
+          "fSen": 3775500,
+          "totalSen": 14707500,
+          "rejected": 1243,
+          "lostSen": 8362500,
+          "lines": 4776,
+          "laneSen": 4605000,
+          "loftSen": 4616500,
+          "ferrySen": 5486000
+        },
+        "small": {
+          "score": 2478,
+          "closed": 1176,
+          "urgent": 427,
+          "urgentGapSen": 8380500,
+          "fZero": 469,
+          "fNoChance": 382,
+          "fAtLeast10Pct": 469,
+          "fClosed": 2,
+          "fSen": 3775500,
+          "totalSen": 14778000,
+          "rejected": 1237,
+          "lostSen": 8292000,
+          "lines": 4873,
+          "laneSen": 4675500,
+          "loftSen": 4616500,
+          "ferrySen": 5486000
+        }
+      },
+      "balancedMinusBundle": {
+        "score": {
+          "mean": -0.389,
+          "se": 0.030702,
+          "positive": 9,
+          "negative": 184
+        },
+        "closed": {
+          "mean": -0.158,
+          "se": 0.012538,
+          "positive": 1,
+          "negative": 148
+        },
+        "urgent": {
+          "mean": -0.094,
+          "se": 0.010063,
+          "positive": 8,
+          "negative": 102
+        },
+        "urgentGapSen": {
+          "mean": 120.662,
+          "se": 50.681793,
+          "positive": 355,
+          "negative": 51
+        },
+        "fZero": {
+          "mean": -0.087,
+          "se": 0.008917,
+          "positive": 0,
+          "negative": 87
+        },
+        "fNoChance": {
+          "mean": 0,
+          "se": 0,
+          "positive": 0,
+          "negative": 0
+        },
+        "fAtLeast10Pct": {
+          "mean": 0,
+          "se": 0,
+          "positive": 0,
+          "negative": 0
+        },
+        "fClosed": {
+          "mean": 0,
+          "se": 0,
+          "positive": 0,
+          "negative": 0
+        },
+        "fSen": {
+          "mean": 43.388,
+          "se": 4.260916,
+          "positive": 108,
+          "negative": 0
+        },
+        "totalSen": {
+          "mean": -87,
+          "se": 28.341387,
+          "positive": 6,
+          "negative": 20
+        },
+        "rejected": {
+          "mean": 0.012,
+          "se": 0.005281,
+          "positive": 20,
+          "negative": 8
+        },
+        "lostSen": {
+          "mean": 87,
+          "se": 28.341387,
+          "positive": 20,
+          "negative": 6
+        },
+        "lines": {
+          "mean": 0.987,
+          "se": 0.030688,
+          "positive": 628,
+          "negative": 2
+        },
+        "laneSen": {
+          "mean": -67,
+          "se": 24.619446,
+          "positive": 6,
+          "negative": 18
+        },
+        "loftSen": {
+          "mean": -20,
+          "se": 14.135056,
+          "positive": 0,
+          "negative": 2
+        },
+        "ferrySen": {
+          "mean": 0,
+          "se": 0,
+          "positive": 0,
+          "negative": 0
+        }
+      }
+    }
+  },
+  "bytes": 44492,
+  "monthlyMYR": {
+    "base": {
+      "inputs": {
+        "active": 1000,
+        "loads": 2,
+        "startRate": 0.04,
+        "successRate": 0.75,
+        "meanGift": 40,
+        "campaigns": 3,
+        "fixed": 0,
+        "perGB": 0,
+        "perRequest": 0,
+        "previewsPerActive": 3,
+        "perQuote": 0,
+        "feeRate": 0
+      },
+      "GB": 0.088984,
+      "requests": 2000,
+      "quotes": 12000,
+      "demand": 1200,
+      "capacity": 1500,
+      "gross": 1200,
+      "hosting": 0,
+      "inference": 0,
+      "fees": 0,
+      "afterModeledCosts": 1200
+    },
+    "singleCampaign": {
+      "inputs": {
+        "active": 1000,
+        "loads": 2,
+        "startRate": 0.04,
+        "successRate": 0.75,
+        "meanGift": 40,
+        "campaigns": 1,
+        "fixed": 0,
+        "perGB": 0,
+        "perRequest": 0,
+        "previewsPerActive": 3,
+        "perQuote": 0,
+        "feeRate": 0
+      },
+      "GB": 0.088984,
+      "requests": 2000,
+      "quotes": 12000,
+      "demand": 1200,
+      "capacity": 500,
+      "gross": 500,
+      "hosting": 0,
+      "inference": 0,
+      "fees": 0,
+      "afterModeledCosts": 500
+    },
+    "conservative": {
+      "inputs": {
+        "active": 1000,
+        "loads": 2,
+        "startRate": 0.01,
+        "successRate": 0.6,
+        "meanGift": 25,
+        "campaigns": 3,
+        "fixed": 0,
+        "perGB": 0,
+        "perRequest": 0,
+        "previewsPerActive": 3,
+        "perQuote": 0,
+        "feeRate": 0
+      },
+      "GB": 0.088984,
+      "requests": 2000,
+      "quotes": 12000,
+      "demand": 150,
+      "capacity": 1500,
+      "gross": 150,
+      "hosting": 0,
+      "inference": 0,
+      "fees": 0,
+      "afterModeledCosts": 150
+    },
+    "highDemand": {
+      "inputs": {
+        "active": 1000,
+        "loads": 2,
+        "startRate": 0.1,
+        "successRate": 0.9,
+        "meanGift": 60,
+        "campaigns": 3,
+        "fixed": 0,
+        "perGB": 0,
+        "perRequest": 0,
+        "previewsPerActive": 3,
+        "perQuote": 0,
+        "feeRate": 0
+      },
+      "GB": 0.088984,
+      "requests": 2000,
+      "quotes": 12000,
+      "demand": 5400,
+      "capacity": 1500,
+      "gross": 1500,
+      "hosting": 0,
+      "inference": 0,
+      "fees": 0,
+      "afterModeledCosts": 1500
+    },
+    "paidHosting": {
+      "inputs": {
+        "active": 1000,
+        "loads": 2,
+        "startRate": 0.04,
+        "successRate": 0.75,
+        "meanGift": 40,
+        "campaigns": 3,
+        "fixed": 10,
+        "perGB": 0.5,
+        "perRequest": 0.00001,
+        "previewsPerActive": 3,
+        "perQuote": 0,
+        "feeRate": 0.03
+      },
+      "GB": 0.088984,
+      "requests": 2000,
+      "quotes": 12000,
+      "demand": 1200,
+      "capacity": 1500,
+      "gross": 1200,
+      "hosting": 10.064492,
+      "inference": 0,
+      "fees": 36,
+      "afterModeledCosts": 1153.935508
+    },
+    "remoteWhatIf": {
+      "inputs": {
+        "active": 1000,
+        "loads": 2,
+        "startRate": 0.04,
+        "successRate": 0.75,
+        "meanGift": 40,
+        "campaigns": 3,
+        "fixed": 10,
+        "perGB": 0.5,
+        "perRequest": 0.00001,
+        "previewsPerActive": 3,
+        "perQuote": 0.002,
+        "feeRate": 0.03
+      },
+      "GB": 0.088984,
+      "requests": 2000,
+      "quotes": 12000,
+      "demand": 1200,
+      "capacity": 1500,
+      "gross": 1200,
+      "hosting": 10.064492,
+      "inference": 24,
+      "fees": 36,
+      "afterModeledCosts": 1129.935508
+    },
+    "downside": {
+      "inputs": {
+        "active": 1000,
+        "loads": 2,
+        "startRate": 0.001,
+        "successRate": 0.5,
+        "meanGift": 20,
+        "campaigns": 3,
+        "fixed": 10,
+        "perGB": 0.5,
+        "perRequest": 0.00001,
+        "previewsPerActive": 3,
+        "perQuote": 0.002,
+        "feeRate": 0.03
+      },
+      "GB": 0.088984,
+      "requests": 2000,
+      "quotes": 12000,
+      "demand": 10,
+      "capacity": 1500,
+      "gross": 10,
+      "hosting": 10.064492,
+      "inference": 24,
+      "fees": 0.3,
+      "afterModeledCosts": -24.364492000000002
+    }
+  }
+}
